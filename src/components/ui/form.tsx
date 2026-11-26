@@ -62,7 +62,7 @@ export function InputHora24({
   const [hh, mm] = value.includes(':') ? value.split(':') : ['', ''];
   const resaltar = useCampoResaltado();
   const lleno = resaltar && estaLleno(value);
-  const claseSelect = `${campoClass(lleno)} w-20 px-2`;
+  const claseSelect = `${campoClass(lleno)} w-24 px-2 py-2.5`;
 
   return (
     <div className={`flex items-center gap-1 ${className ?? ''}`}>
