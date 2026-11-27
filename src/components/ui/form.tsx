@@ -13,7 +13,11 @@ import { useCampoResaltado, estaLleno } from '../../lib/CampoResaltadoContext';
  * falta por llenar en un formulario largo.
  */
 const baseInputClass =
-  'w-full rounded-lg border px-3 py-2 text-table text-ink-100 placeholder:text-ink-600 outline-none transition focus:border-breco-500 focus:ring-2 focus:ring-breco-glow read-only:border-line-700 read-only:bg-bg-900 read-only:text-ink-500 disabled:cursor-not-allowed disabled:border-line-800 disabled:bg-bg-800 disabled:text-ink-600';
+  // El selector ":read-only" de CSS siempre hace match en un <select> (no es
+  // "editable" como un <input>), aunque no tenga el prop readOnly -- por eso
+  // estas clases excluyen explicitamente <select> con ":not(select)", o el
+  // InputHora24/Select de toda la app se verian permanentemente "deshabilitados".
+  'w-full rounded-lg border px-3 py-2 text-table text-ink-100 placeholder:text-ink-600 outline-none transition focus:border-breco-500 focus:ring-2 focus:ring-breco-glow [&:read-only:not(select)]:border-line-700 [&:read-only:not(select)]:bg-bg-900 [&:read-only:not(select)]:text-ink-500 disabled:cursor-not-allowed disabled:border-line-800 disabled:bg-bg-800 disabled:text-ink-600';
 const vacioClass = 'border-blue-400/30 bg-blue-400/5';
 const llenoClass = 'border-emerald-500/40 bg-emerald-500/10';
 
