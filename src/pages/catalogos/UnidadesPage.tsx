@@ -692,7 +692,7 @@ export function UnidadesPage() {
                     onChange={(e) => setForm({ ...form, numeroPermisoSct: e.target.value })}
                   />
                 </Field>
-                <Field label="Fecha de vencimiento" required>
+                <Field label="Fecha de vencimiento">
                   <Input
                     type="date"
                     value={form.vigenciaPermisoSct}

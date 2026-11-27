@@ -33,8 +33,8 @@ export function validarCartaPorteCompleta(
   } else {
     if (!unidad.placas.trim()) faltantes.push('Faltan las Placas de la Unidad');
     if (!(form.configVehicularClaveSat || unidad.tipo)) faltantes.push('Falta la Configuracion Vehicular de la Unidad');
-    if (!unidad.claveTipoPermisoSct.trim() || !unidad.numeroPermisoSct.trim() || !unidad.vigenciaPermisoSct.trim()) {
-      faltantes.push('Falta el Permiso SCT de la Unidad (Tipo, Numero o Vigencia)');
+    if (!unidad.claveTipoPermisoSct.trim() || !unidad.numeroPermisoSct.trim()) {
+      faltantes.push('Falta el Permiso SCT de la Unidad (Tipo o Numero)');
     }
     if (!unidad.aseguradora.trim() || !unidad.noPoliza.trim()) {
       faltantes.push('Falta la Aseguradora o Numero de Poliza de la Unidad');
